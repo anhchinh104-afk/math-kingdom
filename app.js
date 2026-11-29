@@ -166,6 +166,7 @@ function visualFor(p) {
 }
 
 /* ---------- Kết quả & pháo giấy ---------- */
+const kwStars = (c, t) => (c / t >= 0.9 ? 3 : c / t >= 0.7 ? 2 : c / t >= 0.4 ? 1 : 0);
 function showResult(correct, total, retry, backTo) {
   const pct = correct / total;
   addStars(correct);
@@ -232,6 +233,7 @@ const Learn = {
   },
   finish() {
     $('#lProg').style.width = '100%';
+    window.KW && KW.complete({ lesson: '#learn/' + this.op, stars: kwStars(this.correct, this.total), score: this.correct, total: this.total });
     showResult(this.correct, this.total, () => this.start(this.op), 'learn-menu');
   }
 };
@@ -470,6 +472,7 @@ const Logic = {
   },
   finish() {
     $('#zProg').style.width = '100%';
+    window.KW && KW.complete({ lesson: '#logic/' + this.type, stars: kwStars(this.correct, this.total), score: this.correct, total: this.total });
     showResult(this.correct, this.total, () => this.start(this.type), 'logic-menu');
   }
 };
@@ -615,6 +618,7 @@ const Game = {
     $('#gQ').classList.add('hidden');
     const earned = Math.floor(this.score / 30);
     addStars(earned);
+    window.KW && KW.complete({ lesson: '#game', stars: earned >= 6 ? 3 : earned >= 3 ? 2 : earned >= 1 ? 1 : 0 });
     const record = this.score > this.best;
     if (record) { this.best = this.score; store.set('best', this.best); confetti(); sfx.win(); }
     $('#gOverTitle').textContent = record ? '🎉 Kỷ lục mới!' : 'Kết thúc! 🏁';
@@ -706,3 +710,18 @@ renderStars();
 Game.init();
 Game.updHud();
 Game.draw();
+
+/* ---------- Kids World: mở thẳng thử thách từ bản đồ & gợi ý bằng xu ---------- */
+function kwDeepLink() {
+  const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
+  if (a === 'learn' && b && OP_NAME[b]) Learn.start(b);
+  else if (a === 'logic' && b && LOGIC_NAME[b]) Logic.start(b);
+  else if (a === 'game') show('game');
+}
+kwDeepLink();
+window.addEventListener('hashchange', kwDeepLink);
+if (window.KW) KW.setHint(() => {
+  const at = isActive('learn-play') ? ['#lAns', Learn] : isActive('logic-play') ? ['#zAns', Logic] : null;
+  if (!at || at[1].locked || !at[1].cur) return null;
+  return $$(at[0] + ' .ans').find(b => b.dataset.v === String(at[1].cur.ans)) || null;
+});
