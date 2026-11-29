@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Kingdom – Vương quốc Toán học</title>
+  <meta name="description" content="Math Kingdom – Website học toán vui cho trẻ em: cộng, trừ, nhân, chia, trò chơi vượt chướng ngại vật và toán tư duy IQ.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-go="home" aria-label="Về trang chủ">🏰 <span>Math Kingdom</span></button>
+    <div class="top-right">
+      <div class="star-badge" title="Số sao bạn đã thu thập">⭐ <b id="starCount">0</b></div>
+      <button id="soundBtn" class="icon-btn" aria-label="Bật/tắt âm thanh">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ TRANG CHỦ ============ -->
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="castle">🏰</div>
+        <h1>Vương quốc <span>Toán học</span></h1>
+        <p>Chào mừng bạn nhỏ! Hãy chọn một vùng đất để bắt đầu cuộc phiêu lưu nhé.</p>
+        <div class="rank">Danh hiệu: <b id="rankName"></b><small id="rankNext"></small></div>
+      </div>
+
+      <div class="cards">
+        <button class="card c1" data-go="learn-menu">
+          <div class="card-icon">➕➖✖️➗</div>
+          <h2>Lâu đài Phép tính</h2>
+          <ul>
+            <li>Học cộng, trừ, nhân, chia</li>
+            <li>3 cấp độ: Dễ – Vừa – Khó</li>
+            <li>Có hình minh họa dễ hiểu</li>
+          </ul>
+          <span class="cta">Vào học →</span>
+        </button>
+        <button class="card c2" data-go="game">
+          <div class="card-icon">🏃🪨🌵🔥</div>
+          <h2>Đường đua Chướng ngại</h2>
+          <ul>
+            <li>Giải toán để nhảy qua chướng ngại</li>
+            <li>Chạy càng xa, điểm càng cao</li>
+            <li>Phá kỷ lục của chính mình!</li>
+          </ul>
+          <span class="cta">Chơi ngay →</span>
+        </button>
+        <button class="card c3" data-go="logic-menu">
+          <div class="card-icon">🧩🔢🧠</div>
+          <h2>Tháp Trí tuệ</h2>
+          <ul>
+            <li>Toán tư duy &amp; IQ</li>
+            <li>Tìm quy luật dãy số, hình</li>
+            <li>Câu đố biểu tượng, toán đố</li>
+          </ul>
+          <span class="cta">Thử thách →</span>
+        </button>
+      </div>
+
+      <div class="tips">
+        <div>⭐ Trả lời đúng để nhận sao</div>
+        <div>👑 Thu thập sao để lên danh hiệu</div>
+        <div>💪 Sai cũng không sao, thử lại nhé!</div>
+      </div>
+    </section>
+
+    <!-- ============ HỌC PHÉP TÍNH ============ -->
+    <section id="learn-menu" class="screen">
+      <div class="sec-head">
+        <button class="back" data-go="home">← Trang chủ</button>
+        <h2>🏯 Lâu đài Phép tính</h2>
+      </div>
+      <div class="level-pick" data-for="learn">
+        <span>Chọn độ khó:</span>
+        <button class="lv active" data-lv="1">🌱 Dễ</button>
+        <button class="lv" data-lv="2">🌿 Vừa</button>
+        <button class="lv" data-lv="3">🌳 Khó</button>
+      </div>
+      <div class="ops">
+        <button class="op" style="--c:var(--add)" data-op="add"><b>+</b><span>Phép cộng</span></button>
+        <button class="op" style="--c:var(--sub)" data-op="sub"><b>−</b><span>Phép trừ</span></button>
+        <button class="op" style="--c:var(--mul)" data-op="mul"><b>×</b><span>Phép nhân</span></button>
+        <button class="op" style="--c:var(--div)" data-op="div"><b>÷</b><span>Phép chia</span></button>
+        <button class="op wide" style="--c:var(--mix)" data-op="mix"><b>🎲</b><span>Tổng hợp tất cả</span></button>
+      </div>
+      <div class="table-box">
+        <h3>📖 Bảng cửu chương</h3>
+        <div class="table-tabs" id="tableTabs"></div>
+        <div class="table-grid" id="tableGrid"></div>
+      </div>
+    </section>
+
+    <section id="learn-play" class="screen">
+      <div class="play-head">
+        <button class="back sm" data-go="learn-menu" aria-label="Quay lại">←</button>
+        <div class="ptitle" id="lTitle"></div>
+        <div class="progress"><div id="lProg"></div></div>
+        <div class="pcount" id="lCount">1/10</div>
+      </div>
+      <div class="qcard">
+        <div class="qtext" id="lQ"></div>
+        <div class="visual" id="lVis"></div>
+      </div>
+      <div class="answers" id="lAns"></div>
+      <div class="mascot"><span>🦉</span><p id="lMsg">Cùng làm nào!</p></div>
+    </section>
+
+    <!-- ============ TRÒ CHƠI ============ -->
+    <section id="game" class="screen">
+      <div class="sec-head">
+        <button class="back" data-go="home">← Trang chủ</button>
+        <h2>🏃 Đường đua Chướng ngại</h2>
+      </div>
+      <div class="hud">
+        <span id="gHearts">❤️❤️❤️</span>
+        <span>Điểm: <b id="gScore">0</b></span>
+        <span>Vượt qua: <b id="gPassed">0</b></span>
+        <span>🏆 Kỷ lục: <b id="gBest">0</b></span>
+      </div>
+      <div class="stage">
+        <canvas id="gameCanvas" aria-label="Màn chơi vượt chướng ngại vật"></canvas>
+        <div class="gq hidden" id="gQ">
+          <div class="gq-title">⚠️ Chướng ngại! Giải nhanh để nhảy qua:</div>
+          <div class="gq-text" id="gQText"></div>
+          <div class="timer"><div id="gTimer"></div></div>
+          <div class="answers three" id="gAns"></div>
+        </div>
+        <div class="overlay" id="gStart">
+          <h3>Sẵn sàng chạy chưa? 🏁</h3>
+          <p>Khi gặp chướng ngại vật, hãy chọn đáp án đúng để <b>nhảy qua</b>.<br>Sai hoặc hết giờ sẽ mất một ❤️. Hết 3 ❤️ là kết thúc!</p>
+          <div class="level-pick" data-for="game">
+            <button class="lv active" data-lv="1">🌱 Dễ</button>
+            <button class="lv" data-lv="2">🌿 Vừa</button>
+            <button class="lv" data-lv="3">🌳 Khó</button>
+          </div>
+          <button class="big-btn" id="gGo">Bắt đầu ▶</button>
+        </div>
+        <div class="overlay hidden" id="gOver">
+          <h3 id="gOverTitle">Kết thúc!</h3>
+          <div class="over-score" id="gOverScore"></div>
+          <p id="gOverMsg"></p>
+          <div class="row">
+            <button class="big-btn" id="gRetry">Chơi lại 🔁</button>
+            <button class="big-btn alt" id="gChange">Đổi độ khó</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint">💡 Mẹo: trên máy tính có thể bấm phím <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> để chọn đáp án.</p>
+    </section>
+
+    <!-- ============ TƯ DUY ============ -->
+    <section id="logic-menu" class="screen">
+      <div class="sec-head">
+        <button class="back" data-go="home">← Trang chủ</button>
+        <h2>🧩 Tháp Trí tuệ</h2>
+      </div>
+      <div class="level-pick" data-for="logic">
+        <span>Chọn độ khó:</span>
+        <button class="lv active" data-lv="1">🌱 Dễ</button>
+        <button class="lv" data-lv="2">🌿 Vừa</button>
+        <button class="lv" data-lv="3">🌳 Khó</button>
+      </div>
+      <div class="logic-grid">
+        <button class="lcard" data-type="seq"><span>🔢</span><b>Dãy số quy luật</b><small>Tìm số tiếp theo trong dãy</small></button>
+        <button class="lcard" data-type="pattern"><span>🔷</span><b>Hình quy luật</b><small>Hình nào sẽ xuất hiện tiếp?</small></button>
+        <button class="lcard" data-type="odd"><span>🔍</span><b>Tìm điểm khác</b><small>Cái nào không cùng nhóm?</small></button>
+        <button class="lcard" data-type="puzzle"><span>🍎</span><b>Câu đố biểu tượng</b><small>Mỗi hình bằng bao nhiêu?</small></button>
+        <button class="lcard" data-type="word"><span>📚</span><b>Toán đố vui</b><small>Đọc kỹ và giải bài toán</small></button>
+        <button class="lcard mix" data-type="mix"><span>🧠</span><b>Thử thách IQ</b><small>Trộn tất cả các dạng</small></button>
+      </div>
+    </section>
+
+    <section id="logic-play" class="screen">
+      <div class="play-head">
+        <button class="back sm" data-go="logic-menu" aria-label="Quay lại">←</button>
+        <div class="ptitle" id="zTitle"></div>
+        <div class="progress"><div id="zProg"></div></div>
+        <div class="pcount" id="zCount">1/10</div>
+      </div>
+      <div class="qcard">
+        <div class="tag" id="zTag"></div>
+        <div class="prompt" id="zPrompt"></div>
+        <div class="display" id="zDisplay"></div>
+      </div>
+      <div class="answers" id="zAns"></div>
+      <div class="explain hidden" id="zExplain">
+        <div class="ex-head" id="zExHead"></div>
+        <p id="zExText"></p>
+        <button class="big-btn" id="zNext">Câu tiếp theo →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Kết quả -->
+  <div class="modal hidden" id="result" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="medal" id="rMedal">🏆</div>
+      <h3 id="rTitle">Tuyệt vời!</h3>
+      <div class="r-score" id="rScore"></div>
+      <div class="r-stars" id="rStars"></div>
+      <div class="row">
+        <button class="big-btn" id="rRetry">Làm lại 🔁</button>
+        <button class="big-btn alt" id="rBack">Chọn bài khác</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confetti" aria-hidden="true"></div>
+
+  <footer>Math Kingdom – Vương quốc Toán học · Học mà chơi, chơi mà học 💜</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
